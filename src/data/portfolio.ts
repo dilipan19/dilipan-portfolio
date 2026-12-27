@@ -40,10 +40,10 @@ export const projects: Project[] = [
     kind: 'professional',
   },
   {
-    name: 'Sportline',
-    category: 'Sports & Digital Experience',
+    name: 'Trident',
+    category: 'Property Management',
     description:
-      'A digital platform showcasing sports initiatives, experiences and collaboration opportunities.',
+      'A centralized property administration platform for managing properties, users, amenities, services, payments, content and operational reports.',
     kind: 'professional',
   },
   {
