@@ -1,3 +1,9 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/images/portrait.webp';
+import { profile } from '../data/portfolio';
+---
+
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero-grid">
     <div class="hero-content">
@@ -11,31 +17,39 @@
         <span>Deliver.</span>
       </h1>
 
+      <p class="hero-name">I'm {profile.name}.</p>
+
       <p class="intro">
-        I'm Dilipan D G, a software engineer focused on building meaningful, user-centric products
-        through engineering and product thinking.
+        I build meaningful, user-centric products through engineering, product thinking and
+        ownership.
       </p>
 
-      <a href="#work" class="primary-action">
-        Explore my work <span aria-hidden="true">↗</span>
-      </a>
+      <div class="hero-actions">
+        <a href="#work" class="primary-action">
+          Explore my work
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        {profile.resume && (
+          <a href={profile.resume} class="secondary-action" download="Dilipan-D-G-Resume.pdf">
+            Download résumé
+            <span aria-hidden="true">↓</span>
+          </a>
+        )}
+      </div>
     </div>
 
-    <div class="tactical-board" aria-hidden="true">
-      <div class="pitch">
-        <div class="centre-line"></div>
-        <div class="centre-circle"></div>
-        <div class="penalty-area left"></div>
-        <div class="penalty-area right"></div>
-
-        <span class="player player-1"></span>
-        <span class="player player-2"></span>
-        <span class="player player-3"></span>
-        <span class="player player-4"></span>
-        <span class="player player-5"></span>
-        <span class="player player-6"></span>
-        <span class="player player-7"></span>
-      </div>
+    <div class="hero-visual">
+      <Image
+        src={portrait}
+        alt="Illustrated portrait of Dilipan D G against a football tactical board"
+        widths={[360, 480, 720, 960, 1122]}
+        sizes="(max-width: 492px) calc(100vw - 2rem), 460px"
+        format="webp"
+        loading="eager"
+        fetchpriority="high"
+        class="portrait"
+      />
     </div>
   </div>
 </section>
@@ -71,6 +85,12 @@
     color: var(--color-brand);
   }
 
+  .hero-name {
+    margin-bottom: var(--space-xs);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-weight: 600;
+  }
+
   .intro {
     max-width: 480px;
     margin-bottom: var(--space-lg);
@@ -78,122 +98,79 @@
     font-size: 1.05rem;
   }
 
-  .primary-action {
-    display: inline-flex;
+  .hero-actions {
+    display: flex;
     align-items: center;
-    gap: 1rem;
-    padding: 0.9rem 1.3rem;
-    background: #da291c;
-    color: #ffffff;
-    border-radius: var(--radius-sm);
-    font-weight: 600;
-    transition: transform var(--transition-normal);
+    flex-wrap: wrap;
+    gap: var(--space-sm);
   }
 
-  .primary-action:hover {
+  .primary-action,
+  .secondary-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.3rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    transition:
+      transform var(--transition-normal),
+      background-color var(--transition-normal);
+  }
+
+  .primary-action {
+    background: #da291c;
+    color: #ffffff;
+  }
+
+  .secondary-action {
+    border-color: var(--color-border);
+    color: var(--color-text);
+  }
+
+  .secondary-action:hover {
+    background: var(--color-surface);
+  }
+
+  .primary-action:hover,
+  .secondary-action:hover {
     transform: translateY(-3px);
   }
 
-  .tactical-board {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: var(--space-md);
-  }
-
-  .pitch {
-    position: relative;
-    aspect-ratio: 1.5;
-    border: 1px solid var(--color-border);
+  .hero-visual {
+    width: min(100%, 460px);
+    justify-self: center;
     overflow: hidden;
-  }
-
-  .centre-line {
-    position: absolute;
-    left: 50%;
-    height: 100%;
-    border-left: 1px solid var(--color-border);
-  }
-
-  .centre-circle {
-    position: absolute;
-    width: 25%;
-    aspect-ratio: 1;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
     border: 1px solid var(--color-border);
-    border-radius: 50%;
+    border-radius: var(--radius-lg);
+    background: #141414;
   }
 
-  .penalty-area {
-    position: absolute;
-    top: 25%;
-    width: 18%;
-    height: 50%;
-    border: 1px solid var(--color-border);
+  .portrait {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform var(--transition-normal);
   }
 
-  .penalty-area.left {
-    left: -1px;
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .hero-visual:hover .portrait {
+      transform: scale(1.025);
+    }
   }
 
-  .penalty-area.right {
-    right: -1px;
-  }
-
-  .player {
-    position: absolute;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--color-brand);
-    box-shadow: 0 0 0 6px rgb(218 41 28 / 12%);
-    animation: tactical-movement 5s ease-in-out infinite alternate;
-  }
-
-  .player-1 {
-    left: 10%;
-    top: 48%;
-  }
-  .player-2 {
-    left: 28%;
-    top: 23%;
-    animation-delay: -1s;
-  }
-  .player-3 {
-    left: 28%;
-    top: 73%;
-    animation-delay: -2s;
-  }
-  .player-4 {
-    left: 48%;
-    top: 48%;
-    animation-delay: -3s;
-  }
-  .player-5 {
-    left: 68%;
-    top: 23%;
-    animation-delay: -4s;
-  }
-  .player-6 {
-    left: 68%;
-    top: 73%;
-    animation-delay: -2s;
-  }
-  .player-7 {
-    left: 88%;
-    top: 48%;
-    animation-delay: -1s;
-  }
-
-  @keyframes tactical-movement {
-    from {
-      transform: translate(-4px, -5px);
+  @media (prefers-reduced-motion: reduce) {
+    .primary-action,
+    .secondary-action,
+    .portrait {
+      transition: none;
     }
 
-    to {
-      transform: translate(8px, 6px);
+    .primary-action:hover,
+    .secondary-action:hover {
+      transform: none;
     }
   }
 
@@ -205,6 +182,13 @@
     .hero-grid {
       grid-template-columns: 1fr;
       gap: var(--space-lg);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-actions {
+      align-items: stretch;
+      flex-direction: column;
     }
   }
 </style>

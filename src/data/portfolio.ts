@@ -5,7 +5,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/dilipan-d-g/',
   github: '',
   email: 'dilipangopal@gmail.com',
-  resume: '',
+  resume: '/resume.pdf',
 };
 
 interface Project {
