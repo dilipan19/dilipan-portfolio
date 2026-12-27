@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import PortfolioSections from '../components/PortfolioSections.astro';
+import BackToTop from '../components/BackToTop.astro';
 ---
 
 <BaseLayout
@@ -11,8 +12,9 @@ import PortfolioSections from '../components/PortfolioSections.astro';
 >
   <Header />
 
-  <main>
+  <main id="top" tabindex="-1">
     <Hero />
     <PortfolioSections />
+    <BackToTop />
   </main>
 </BaseLayout>
