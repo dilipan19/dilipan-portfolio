@@ -1,0 +1,65 @@
+---
+import { experienceHighlights } from '../../data/portfolio';
+---
+
+<section id="experience" class="section">
+  <div class="container">
+    <h2>Professional journey.</h2>
+
+    <div class="experience-timeline">
+      <article class="experience-card">
+        <span class="category">JUNE 2024 — PRESENT</span>
+
+        <h3>Software Engineer</h3>
+
+        <p class="company">doodleblue Innovations</p>
+
+        <ul class="experience-list">
+          {experienceHighlights.map((highlight) => (
+            <li>{highlight}</li>
+          ))}
+        </ul>
+      </article>
+    </div>
+  </div>ī
+</section>
+
+<style>
+  .experience-timeline {
+    position: relative;
+    padding-left: var(--space-lg);
+    border-left: 2px solid var(--color-border);
+  }
+
+  .experience-timeline::before {
+    content: '';
+    position: absolute;
+    top: 1.5rem;
+    left: -7px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-brand);
+    box-shadow: 0 0 0 5px rgb(218 41 28 / 12%);
+  }
+
+  .company {
+    margin-top: var(--space-xs);
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+
+  .experience-list {
+    padding-left: 1.25rem;
+    color: var(--color-text-muted);
+    margin-top: var(--space-md);
+  }
+
+  .experience-list li {
+    margin-block: var(--space-sm);
+  }
+
+  .experience-list li::marker {
+    color: var(--color-brand);
+  }
+</style>

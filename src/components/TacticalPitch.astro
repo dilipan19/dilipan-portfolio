@@ -1,0 +1,137 @@
+---
+const teamA = [
+  [12, 50],
+  [28, 24],
+  [28, 76],
+  [48, 48],
+  [68, 24],
+  [68, 76],
+  [87, 48],
+];
+
+const teamB = [
+  [22, 48],
+  [38, 18],
+  [38, 80],
+  [58, 55],
+  [77, 30],
+  [77, 70],
+  [94, 49],
+];
+
+const players = [
+  ...teamA.map(([x, y]) => ({ x, y, team: 'team-a' })),
+  ...teamB.map(([x, y]) => ({ x, y, team: 'team-b' })),
+];
+---
+
+<figure class="tactical-visual">
+  <div class="pitch" aria-hidden="true">
+    <div class="centre-line"></div>
+    <div class="centre-circle"></div>
+    <div class="penalty-area left"></div>
+    <div class="penalty-area right"></div>
+
+    {players.map((player) => (
+      <span class:list={['player', player.team]} style={`--x: ${player.x}%; --y: ${player.y}%;`} />
+    ))}
+
+    <span class="ball"></span>
+  </div>
+
+  <figcaption>Concept visualization — illustrative player positions.</figcaption>
+</figure>
+
+<style>
+  .tactical-visual {
+    margin: 0;
+  }
+
+  .pitch {
+    position: relative;
+    aspect-ratio: 1.6;
+    overflow: hidden;
+    background: #171717;
+    border: 1px solid #505050;
+    border-radius: var(--radius-sm);
+  }
+
+  .centre-line {
+    position: absolute;
+    left: 50%;
+    height: 100%;
+    border-left: 1px solid #505050;
+  }
+
+  .centre-circle {
+    position: absolute;
+    width: 22%;
+    aspect-ratio: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid #505050;
+    border-radius: 50%;
+  }
+
+  .penalty-area {
+    position: absolute;
+    top: 25%;
+    width: 18%;
+    height: 50%;
+    border: 1px solid #505050;
+  }
+
+  .left {
+    left: -1px;
+  }
+
+  .right {
+    right: -1px;
+  }
+
+  .player {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 10px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 1.2s ease-in-out;
+  }
+
+  .team-a {
+    background: #ff5549;
+  }
+
+  .team-b {
+    background: #bcbcbc;
+  }
+
+  .ball {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 5px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffffff;
+  }
+
+  figcaption {
+    margin-top: var(--space-sm);
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .pitch:hover .team-a {
+      transform: translate(12px, -8px);
+    }
+
+    .pitch:hover .team-b {
+      transform: translate(-10px, 8px);
+    }
+  }
+</style>

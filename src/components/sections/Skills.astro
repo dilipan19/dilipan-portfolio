@@ -1,0 +1,23 @@
+---
+import { skills } from '../../data/portfolio';
+---
+
+<section id="skills" class="section">
+  <div class="container">
+    <h2>Technical capabilities</h2>
+
+    <div class="skills-grid">
+      {skills.map((group) => (
+        <div class="skill-group">
+          <h3>{group.category}</h3>
+
+          <div class="tags">
+            {group.technologies.map((technology) => (
+              <span class="tag">{technology}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

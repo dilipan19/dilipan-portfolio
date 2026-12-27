@@ -1,0 +1,67 @@
+---
+import { projects } from '../../data/portfolio';
+import TacticalPitch from '../TacticalPitch.astro';
+
+const professionalProjects = projects.filter((project) => project.kind === 'professional');
+
+const personalProjects = projects.filter((project) => project.kind === 'personal');
+---
+
+<section id="work" class="section">
+  <div class="container">
+    <h2>Selected work.</h2>
+
+    <p class="description">
+      A selection of professional projects I've contributed to and personal ideas I'm exploring.
+    </p>
+
+    <div class="project-grid">
+      {professionalProjects.map((project) => (
+        <article class="project-card">
+          <span class="category">{project.category}</span>
+
+          <h3>{project.name}</h3>
+
+          <p>{project.description}</p>
+        </article>
+      ))}
+    </div>
+
+    {personalProjects.map((project) => (
+      <article class="project-card personal-project">
+        <div>
+          <span class="category">{project.category}</span>
+
+          <h3>{project.name}</h3>
+
+          <p>{project.description}</p>
+
+          {project.status && <span class="status">{project.status}</span>}
+        </div>
+
+        <TacticalPitch />
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .personal-project {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-lg);
+    margin-top: var(--space-md);
+    border-color: var(--color-brand);
+  }
+
+  .personal-project h3 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+  }
+
+  @media (max-width: 768px) {
+    .personal-project {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

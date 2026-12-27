@@ -12,6 +12,7 @@ interface Project {
   name: string;
   category: string;
   description: string;
+  kind: 'professional' | 'personal';
   status?: string;
 }
 
@@ -21,31 +22,37 @@ export const projects: Project[] = [
     category: 'Health & Wellness',
     description:
       'A digital wellness platform connecting service providers and customers, supporting onboarding, bookings and subscription management.',
+    kind: 'professional',
   },
+
   {
     name: 'Slice by Network',
     category: 'Enterprise Operations',
     description:
       'An operations platform supporting merchant incentive programmes, transaction claims and payout management.',
+    kind: 'professional',
   },
   {
     name: 'MiniGroup',
     category: 'Enterprise Analytics',
     description:
       'An analytics platform providing consolidated insights across finance, human resources, sales and business operations.',
+    kind: 'professional',
   },
   {
     name: 'Sportline',
     category: 'Sports & Digital Experience',
     description:
       'A digital platform showcasing sports initiatives, experiences and collaboration opportunities.',
+    kind: 'professional',
   },
   {
     name: 'AI Sports Performance Analytics',
     category: 'Personal Project',
-    status: 'Planned / In Progress',
+    status: 'In Progress',
     description:
       'An envisioned AI-powered football analytics platform for tracking players, visualizing movements and analysing match performance using video footage.',
+    kind: 'personal',
   },
 ];
 
@@ -105,4 +112,23 @@ export const interests = [
   'Badminton',
   'Nonfiction reading',
   'Writing',
+];
+
+export const engineeringPrinciples = [
+  {
+    title: 'Product thinking',
+    description: 'Understand the problem before deciding on a solution.',
+  },
+  {
+    title: 'Engineering',
+    description: 'Build practical, reliable and maintainable solutions.',
+  },
+  {
+    title: 'Ownership',
+    description: 'Take accountability for the work and its delivery.',
+  },
+  {
+    title: 'Collaboration',
+    description: 'Learn, communicate and deliver effectively with others.',
+  },
 ];

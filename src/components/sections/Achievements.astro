@@ -1,0 +1,20 @@
+---
+import { achievements } from '../../data/portfolio';
+---
+
+<section id="achievements" class="section">
+  <div class="container">
+    <h2>Achievements & recognition</h2>
+
+    <div class="achievement-grid">
+      {achievements.map((achievement) => (
+        <article class="achievement-card">
+          <h3>{achievement.title}</h3>
+          <p>{achievement.issuer}</p>
+
+          {achievement.date && <span class="category">{achievement.date}</span>}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
