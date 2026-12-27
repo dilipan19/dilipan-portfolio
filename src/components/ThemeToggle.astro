@@ -1,0 +1,52 @@
+<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch colour theme">
+  <span id="theme-label">Theme</span>
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#theme-toggle');
+  const label = document.querySelector<HTMLSpanElement>('#theme-label');
+
+  function updateLabel() {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+
+    if (label) {
+      label.textContent = isDark ? '☀ Light' : '☾ Dark';
+    }
+
+    button?.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+
+  updateLabel();
+
+  button?.addEventListener('click', () => {
+    const currentTheme = document.documentElement.dataset.theme;
+    const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+    document.documentElement.dataset.theme = nextTheme;
+
+    try {
+      localStorage.setItem('portfolio-theme', nextTheme);
+    } catch {
+      // Theme switching still works without persistent storage.
+    }
+
+    updateLabel();
+  });
+</script>
+
+<style>
+  .theme-toggle {
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text);
+    font-size: 0.8rem;
+    font-family: var(--font-mono);
+    transition: border-color var(--transition-fast);
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--color-brand);
+  }
+</style>

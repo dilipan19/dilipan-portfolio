@@ -16,6 +16,27 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+
+        let theme = systemTheme;
+
+        try {
+          const savedTheme = localStorage.getItem('portfolio-theme');
+
+          if (savedTheme === 'light' || savedTheme === 'dark') {
+            theme = savedTheme;
+          }
+        } catch {
+          // Use the system preference if storage is unavailable.
+        }
+
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
   </head>
 
   <body>

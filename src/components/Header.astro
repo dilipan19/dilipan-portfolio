@@ -1,0 +1,78 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a href="/" class="brand" aria-label="Dilipan D G — Home">
+      DILIPAN
+    </a>
+
+    <div class="navigation-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <ThemeToggle />
+  </nav>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+    gap: var(--space-sm);
+  }
+
+  .brand {
+    font-size: 1.75rem;
+    font-weight: 900;
+    letter-spacing: -0.08em;
+  }
+
+  .brand span {
+    color: var(--color-brand);
+  }
+
+  .navigation-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .navigation-links a {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast);
+  }
+
+  .navigation-links a:hover {
+    color: var(--color-brand);
+  }
+
+  @media (max-width: 640px) {
+    .navigation {
+      flex-wrap: wrap;
+      padding-block: 0.75rem;
+    }
+
+    .navigation-links {
+      order: 3;
+      justify-content: space-between;
+      width: 100%;
+      gap: 0.75rem;
+    }
+  }
+</style>
