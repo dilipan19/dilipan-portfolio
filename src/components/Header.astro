@@ -22,9 +22,7 @@ import ThemeToggle from './ThemeToggle.astro';
 <script>
   const nav = document.querySelector('[data-section-nav]');
 
-  const links = Array.from(
-    nav?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? []
-  );
+  const links = Array.from(nav?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? []);
 
   const targets = links.map((link) => ({
     link,
@@ -34,8 +32,7 @@ import ThemeToggle from './ThemeToggle.astro';
   const header = nav?.closest('header');
 
   function updateActiveSection() {
-    const headerBottom =
-      header?.getBoundingClientRect().bottom ?? 0;
+    const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
 
     const offset = headerBottom + 24;
 
@@ -48,8 +45,7 @@ import ThemeToggle from './ThemeToggle.astro';
     });
 
     const atBottom =
-      window.scrollY + window.innerHeight >=
-      document.documentElement.scrollHeight - 2;
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
 
     const activeLink =
       atBottom && window.scrollY > 0
@@ -120,25 +116,25 @@ import ThemeToggle from './ThemeToggle.astro';
     gap: var(--space-lg);
   }
 
-nav a {
-  color: var(--color-text-muted);
-  transition: color var(--transition-fast);
-}
+  nav a {
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast);
+  }
 
-nav a[aria-current='location'] {
-  color: var(--color-brand);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  nav a:hover {
+  nav a[aria-current='location'] {
     color: var(--color-brand);
   }
-}
 
-nav a:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 4px;
-}
+  @media (hover: hover) and (pointer: fine) {
+    nav a:hover {
+      color: var(--color-brand);
+    }
+  }
+
+  nav a:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 4px;
+  }
 
   @media (max-width: 640px) {
     .navigation {

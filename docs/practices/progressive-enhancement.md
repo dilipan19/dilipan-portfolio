@@ -4,7 +4,7 @@
 
 - Scroll-aware navigation
 - Semantic active navigation states
-- 
+-
 - Reduced-motion support
 - Native anchor navigation
 - Floating scroll-to-top control

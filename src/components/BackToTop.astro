@@ -1,11 +1,4 @@
-
-<a
-  href="#top"
-  class="back-to-top"
-  aria-label="Back to top"
-  title="Back to top"
-  hidden
->
+<a href="#top" class="back-to-top" aria-label="Back to top" title="Back to top" hidden>
   <svg
     aria-hidden="true"
     width="26"
@@ -22,8 +15,7 @@
 </a>
 
 <script>
-  const button =
-    document.querySelector<HTMLAnchorElement>('.back-to-top');
+  const button = document.querySelector<HTMLAnchorElement>('.back-to-top');
 
   function updateVisibility() {
     if (button) {
@@ -65,8 +57,7 @@
     display: none;
   }
 
-  @media (hover: hover)
-    and (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .back-to-top:hover {
       transform: translateY(-4px);
     }
