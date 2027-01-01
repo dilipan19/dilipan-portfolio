@@ -1,4 +1,5 @@
 Document:
+
 - Release version: v1.0.0
 - Production URL
 - Functional test results
