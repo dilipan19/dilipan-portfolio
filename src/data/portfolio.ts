@@ -107,11 +107,13 @@ export const achievements = [
 ];
 
 export const interests = [
-  'Football — Manchester United supporter',
-  'Cricket',
-  'Badminton',
-  'Nonfiction reading',
   'Writing',
+  'Nonfiction reading',
+  'Cricket',
+  'Football',
+  'Badminton',
+  'Traveling',
+  'Exploring new technologies',
 ];
 
 export const engineeringPrinciples = [
