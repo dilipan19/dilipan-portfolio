@@ -1,0 +1,8 @@
+{
+  "name": "dilipan-portfolio",
+  "compatibility_date": "2027-01-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+  },
+}
