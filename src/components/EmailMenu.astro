@@ -1,0 +1,217 @@
+---
+import { profile } from '../data/portfolio';
+const subject = encodeURIComponent(profile.enquirySubject);
+const recipient = encodeURIComponent(profile.email);
+const query = `to=${recipient}&subject=${subject}`;
+const providers = [
+  ['gmail', 'Gmail', `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}&su=${subject}`],
+  ['outlook', 'Outlook (personal)', 'https://outlook.live.com/mail/deeplink/compose?' + query],
+  [
+    'microsoft365',
+    'Microsoft 365 (work or school)',
+    'https://outlook.office.com/mail/deeplink/compose?' + query,
+  ],
+  ['default', 'Default email application', 'mailto:' + profile.email + '?subject=' + subject],
+] as const;
+---
+
+<details id="email-options">
+  <summary>
+    Email{' '}
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" />
+    </svg>
+  </summary>
+  <div class="options">
+    {providers.map(([id, label, url]) => (
+      <a
+        data-provider={id}
+        href={url}
+        target={id === 'default' ? undefined : '_blank'}
+        rel="noopener noreferrer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          {id === 'gmail' && (
+            <g fill="none" stroke-width="4">
+              <path d="M3 20V6l9 7 9-7v14" stroke="#4285f4" />
+              <path d="M21 20V6" stroke="#34a853" />
+              <path d="m2 5 10 8 10-8" stroke="#ea4335" />
+            </g>
+          )}
+          {id === 'outlook' && (
+            <>
+              <rect x="6" y="2" width="15" height="18" rx="2" fill="#0078d4" />
+              <path d="M6 9h17v12H6z" fill="#50b4ff" />
+              <path d="m7 10 8 5 8-5" stroke="#fff" fill="none" />
+              <rect y="6" width="14" height="15" rx="2" fill="#1254a3" />
+              <ellipse
+                cx="7"
+                cy="13.5"
+                rx="3.3"
+                ry="4.2"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+              />
+            </>
+          )}
+          {id === 'microsoft365' && (
+            <>
+              <path fill="#f35325" d="M1 1h10v10H1z" />
+              <path fill="#81bc06" d="M13 1h10v10H13z" />
+              <path fill="#05a6f0" d="M1 13h10v10H1z" />
+              <path fill="#ffba08" d="M13 13h10v10H13z" />
+            </>
+          )}
+          {id === 'default' && (
+            <path
+              stroke="currentColor"
+              stroke-width="2"
+              fill="none"
+              d="M2 5h20v14H2z M2 5l10 8 10-8"
+            />
+          )}
+        </svg>
+        {label}
+      </a>
+    ))}
+    <button type="button" hidden data-email={profile.email}>
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        stroke="currentColor"
+        stroke-width="2"
+        fill="none"
+      >
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M5 16H3V3h13v2" />
+      </svg>
+      Copy email address
+    </button>
+    <p role="status"></p>
+  </div>
+</details>
+<script>
+  import { track } from '../utils/analytics';
+  const menu = document.querySelector<HTMLDetailsElement>('#email-options')!;
+  const summary = menu.querySelector('summary')!;
+  const copy = menu.querySelector('button')!;
+  const feedback = menu.querySelector('p')!;
+  copy.hidden = false;
+  menu.addEventListener('toggle', () => {
+    if (menu.open) track('email_menu_opened', { section_id: 'contact' });
+    feedback.textContent = '';
+  });
+  document.addEventListener('click', (event) => {
+    if (!menu.contains(event.target as Node)) menu.open = false;
+  });
+  menu.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget as Node)) menu.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (menu.open && event.key === 'Escape') {
+      menu.open = false;
+      summary.focus();
+    }
+  });
+  menu.addEventListener('keydown', (event) => {
+    if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+    event.preventDefault();
+    menu.open = true;
+    const items = Array.from(menu.querySelectorAll<HTMLElement>('a,button'));
+    const index = items.indexOf(document.activeElement as HTMLElement);
+    const down = event.key === 'ArrowDown';
+    items[
+      index < 0
+        ? down
+          ? 0
+          : items.length - 1
+        : (index + (down ? 1 : -1) + items.length) % items.length
+    ].focus();
+  });
+  copy.addEventListener('click', async () => {
+    const email = copy.dataset.email!;
+    try {
+      await navigator.clipboard.writeText(email);
+      feedback.textContent = 'Email address copied.';
+      track('email_address_copied', { section_id: 'contact' });
+    } catch {
+      feedback.textContent = 'Copy manually: ' + email;
+    }
+  });
+</script>
+<style>
+  details {
+    position: relative;
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .options {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 0;
+    z-index: 60;
+    width: 21rem;
+    max-width: 100%;
+    min-width: min(21rem, 100vw - 2rem);
+    max-height: 70dvh;
+    overflow: auto;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0.5rem;
+    box-shadow: 0 12px 32px #0002;
+  }
+  .options a,
+  button:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 46px;
+    padding: 0.5rem 0.65rem;
+    border-radius: 4px;
+    font-size: 0.94rem;
+  }
+  .options svg {
+    flex: none;
+  }
+  button {
+    width: 100%;
+    background: none;
+    color: inherit;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    text-align: left;
+  }
+  :is(a, button):is(:hover, :focus-visible) {
+    background: var(--color-background);
+  }
+  p:not(:empty) {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+  @media (max-width: 640px) {
+    details {
+      position: static;
+    }
+    .options {
+      top: 100%;
+      min-width: 0;
+    }
+  }
+</style>

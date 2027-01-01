@@ -1,0 +1,73 @@
+<aside id="analytics" class="container" aria-label="Analytics preferences" hidden>
+  <button type="button" aria-expanded="false" aria-controls="choices">
+    Analytics preferences
+  </button>
+  <div id="choices" hidden>
+    <p>
+      Allow Google Analytics cookies to measure section views, link clicks and enquiry outcomes,
+      including role and purpose categories? Your contact details and message stay out of Google
+      Analytics. Cloudflare measures site traffic separately.
+    </p>
+    <button type="button" value="yes">
+      Allow analytics
+    </button>
+    <button type="button" value="no">
+      Decline
+    </button>
+  </div>
+  <span role="status"></span>
+</aside>
+<script>
+  import { available, choose, observePortfolio, preference } from '../utils/analytics';
+  if (available) {
+    const panel = document.querySelector<HTMLElement>('#analytics')!;
+    const toggle = panel.querySelector('button')!;
+    const choices = panel.querySelector<HTMLElement>('#choices')!;
+    const status = panel.querySelector('span')!;
+    function expand(open: boolean) {
+      choices.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+    panel.hidden = false;
+    const initial = preference();
+    if (initial === 'yes') choose(true);
+    expand(!initial);
+    const restart = observePortfolio();
+    toggle.onclick = () => expand(Boolean(choices.hidden));
+    choices.querySelectorAll('button').forEach(
+      (btn) =>
+        (btn.onclick = () => {
+          const allowed = btn.value === 'yes';
+          choose(allowed);
+          restart?.();
+          expand(false);
+          status.textContent = allowed ? 'Google Analytics enabled.' : 'Google Analytics off.';
+          toggle.focus();
+        }),
+    );
+  }
+</script>
+<style>
+  aside {
+    padding: 0 4rem 2rem 0;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+  button {
+    color: inherit;
+    background: transparent;
+    border: none;
+    padding: 0;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    margin-right: 1rem;
+  }
+  #choices {
+    max-width: 46rem;
+  }
+  #choices button {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+</style>

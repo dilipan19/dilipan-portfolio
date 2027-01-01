@@ -1,0 +1,218 @@
+---
+import { roles, purposes } from '../data/portfolio';
+---
+
+<form id="enquiry" aria-labelledby="enquiry-title" method="post" hidden>
+  <h3 id="enquiry-title" class="wide">
+    Send a message
+  </h3>
+  <label>
+    Full name
+    <input name="visitor_name" autocomplete="name" minlength="2" maxlength="100" required />
+  </label>
+  <label>
+    Email address
+    <input name="visitor_email" autocomplete="email" type="email" maxlength="254" required />
+  </label>
+  <label>
+    Who are you?
+    <select name="visitor_role" required>
+      <option value="">Select your role</option>
+      {roles.map((role) => (
+        <option>{role}</option>
+      ))}
+    </select>
+  </label>
+  <label>
+    Company / Organisation <span>(optional)</span>
+    <input name="organisation" autocomplete="organization" maxlength="150" />
+  </label>
+  <label class="wide">
+    Purpose of enquiry
+    <select name="enquiry_purpose" required>
+      <option value="">Select a purpose</option>
+      {purposes.map((purpose) => (
+        <option>{purpose}</option>
+      ))}
+    </select>
+  </label>
+  <label class="wide">
+    Message <span>(20–3,000 characters)</span>
+    <textarea name="message" minlength="20" maxlength="3000" rows="5" required></textarea>
+  </label>
+  <label hidden>
+    Leave empty
+    <input name="website" tabindex="-1" autocomplete="off" />
+  </label>
+  <div class="wide actions">
+    <button type="submit">
+      <span>Send message</span>
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path d="M4 12h16m-7-7 7 7-7 7" />
+      </svg>
+    </button>
+    <p role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+</form>
+<script>
+  import { configured, sendEnquiry } from '../utils/email';
+  import { track, trackAcceptance } from '../utils/analytics';
+  const form = document.querySelector<HTMLFormElement>('#enquiry')!;
+  const button = form.querySelector('button')!;
+  const label = button.querySelector('span')!;
+  const status = form.querySelector('p')!;
+  let pending = false;
+  let started = false;
+  form.addEventListener('input', (event) => {
+    const field = event.target as HTMLInputElement;
+    if (!started && field.name !== 'website' && field.value.trim()) {
+      started = true;
+      track('contact_form_started', { section_id: 'contact' });
+    }
+  });
+  let retryAfter = 0;
+  for (const field of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+    '[minlength]',
+  )) {
+    field.addEventListener('input', () => {
+      field.setCustomValidity(
+        field.value.trim().length < field.minLength
+          ? 'Enter at least ' + field.minLength + ' characters excluding surrounding spaces.'
+          : '',
+      );
+    });
+  }
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (pending) return;
+    if (Date.now() < retryAfter) {
+      status.textContent = 'Please wait a few seconds before trying again.';
+      return;
+    }
+    const data = new FormData(form);
+    pending = true;
+    button.disabled = true;
+    label.textContent = 'Sending…';
+    status.textContent = 'Submitting your message…';
+    status.removeAttribute('data-error');
+    const fields = form.querySelectorAll<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >('input,textarea,select');
+    fields.forEach((field) => (field.disabled = true));
+    try {
+      const result = await sendEnquiry(data);
+      if (result === 'accepted') {
+        started = false;
+        form.reset();
+        status.textContent = 'Thank you. EmailJS accepted your message for sending.';
+        trackAcceptance(data);
+      } else {
+        if (result !== 'invalid') track('contact_form_failed', { error_category: result });
+        status.setAttribute('data-error', '');
+        status.textContent =
+          result === 'network'
+            ? 'Submission could not be confirmed. Check your connection or use the Email menu.'
+            : 'Unable to submit. Please try again later or use the Email menu above.';
+      }
+    } finally {
+      retryAfter = Date.now() + 3000;
+      pending = false;
+      fields.forEach((field) => (field.disabled = false));
+      button.disabled = false;
+      label.textContent = 'Send message';
+    }
+  });
+  form.hidden = !configured;
+</script>
+<style>
+  form:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-lg);
+  }
+  .wide {
+    grid-column: 1/-1;
+  }
+  label {
+    min-width: 0;
+    font-weight: 600;
+  }
+  label span {
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    display: block;
+    min-height: 48px;
+    font: inherit;
+    font-weight: 400;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid color-mix(in srgb, var(--color-text) 48%, var(--color-background));
+    border-radius: var(--radius-sm);
+    padding: 0.75rem;
+    margin-top: var(--space-xs);
+    transition: border-color var(--transition-fast);
+  }
+  textarea {
+    resize: vertical;
+  }
+  form :is(input, select, textarea):is(:hover, :focus-visible, :user-invalid) {
+    border-color: var(--color-brand);
+  }
+  .actions,
+  button {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+  }
+  .actions {
+    flex-wrap: wrap;
+    padding-right: 3.5rem;
+  }
+  button {
+    justify-content: center;
+    background: #da291c;
+    color: white;
+    font-weight: 600;
+    border: 0;
+    padding: 0.9rem 1.4rem;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition-fast);
+  }
+  button:hover {
+    background: #b22217;
+  }
+  button:disabled {
+    cursor: wait;
+    background: #963129;
+  }
+  p {
+    flex: 1 1 16rem;
+  }
+  p[data-error] {
+    color: var(--color-brand);
+    font-weight: 600;
+  }
+  @media (max-width: 768px) {
+    form:not([hidden]) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+  }
+</style>

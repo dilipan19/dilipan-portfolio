@@ -6,7 +6,30 @@ export const profile = {
   github: '',
   email: 'dilipangopal@gmail.com',
   resume: '/resume.pdf',
+  resumeFilename: 'Dilipan-D-G-Resume.pdf',
+  enquirySubject: 'Portfolio enquiry',
 };
+
+export const roles = [
+  'Recruiter / HR professional',
+  'Engineering manager / Technical lead',
+  'Startup founder',
+  'Business owner',
+  'Potential client',
+  'Software engineer / Developer',
+  'Student',
+  'Other',
+];
+export const purposes = [
+  'Job opportunity',
+  'Freelance project',
+  'Technical collaboration',
+  'Business partnership',
+  'Professional networking',
+  'Portfolio feedback',
+  'General enquiry',
+  'Other',
+];
 
 interface Project {
   name: string;

@@ -2,7 +2,7 @@
 
 ## Hosting Platform
 
-Cloudflare Workers Static Assets — Free plan.
+Cloudflare Pages — Free plan.
 
 ## Architecture
 
@@ -21,9 +21,21 @@ main
 
 npm run format:check && npm run check && npm run build
 
-## Deployment Command
+## Build environment
 
-npx wrangler deploy
+Copy `.env.example` to the ignored `.env` locally. In Cloudflare Workers & Pages,
+select the Pages project, open Settings → Variables and Secrets and set
+the production build variables. Rebuild after changes. Never commit credentials.
+
+- `PUBLIC_EMAILJS_SERVICE_ID` selects the Gmail service.
+- `PUBLIC_EMAILJS_TEMPLATE_ID` selects the [fixed-recipient template](contact-and-email.md).
+- `PUBLIC_EMAILJS_PUBLIC_KEY` identifies the browser client.
+- `PUBLIC_GA_MEASUREMENT_ID` selects the [GA4 stream](analytics-and-monitoring.md).
+
+These are all visible in the client bundle. Leave GA4 unset in preview builds
+to avoid polluting production metrics. Leave EmailJS unset to hide the form on
+untrusted previews. The Email menu works independently. The Pages Git integration
+publishes the build output. Check the deployment logs and smoke-test the live site.
 
 ## Output Directory
 
@@ -46,7 +58,6 @@ dist/
 
 ## Future Improvements
 
-- Visitor analytics
 - Custom domain when required
 - Production monitoring
 - Automated browser regression tests

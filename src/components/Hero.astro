@@ -31,7 +31,12 @@ import { profile } from '../data/portfolio';
         </a>
 
         {profile.resume && (
-          <a href={profile.resume} class="secondary-action" download="Dilipan-D-G-Resume.pdf">
+          <a
+            href={profile.resume}
+            class="secondary-action"
+            download={profile.resumeFilename}
+            data-resume="hero"
+          >
             Download résumé
             <span aria-hidden="true">↓</span>
           </a>
