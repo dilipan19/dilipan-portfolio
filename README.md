@@ -1,43 +1,71 @@
-# Astro Starter Kit: Minimal
+# Dilipan D G — Personal Portfolio
 
-```sh
-npm create astro@latest -- --template minimal
+A personal portfolio website showcasing my professional
+experience, engineering capabilities, projects and interests.
+
+## Design Philosophy
+
+Design. Build. Deliver.
+
+The portfolio combines modern engineering aesthetics with
+subtle football-inspired interactions.
+
+## Technology Stack
+
+- Astro
+- TypeScript
+- CSS
+- Git and GitHub
+- GitHub Actions
+
+## Features
+
+- Responsive design
+- Light and dark themes
+- Professional experience and project showcase
+- Football-inspired tactical visualization
+- Downloadable resume
+- SEO and social sharing metadata
+- Automated code quality checks
+
+## Getting Started
+
+Requirements:
+
+- Node.js 24.x
+- npm
+- Git
+
+Install dependencies:
+
+```bash
+npm ci
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Start the development server:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+npm run dev
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Available Commands
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+| Command              | Purpose                         |
+| -------------------- | ------------------------------- |
+| npm run dev          | Start development server        |
+| npm run build        | Generate production build       |
+| npm run preview      | Preview production build        |
+| npm run check        | Run Astro and TypeScript checks |
+| npm run format       | Format source code              |
+| npm run format:check | Verify formatting               |
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Engineering Practices
 
-## 🧞 Commands
+Technical decisions and development practices are
+documented in the docs directory.
 
-All commands are run from the root of the project, from a terminal:
+## Author
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Dilipan D G — Software Engineer
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+LinkedIn: https://www.linkedin.com/in/dilipan-d-g/
